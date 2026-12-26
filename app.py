@@ -44,6 +44,8 @@ CSS = """
   .pd-muted {color:#5b6b7a;font-size:.86rem}
   .pd-step {border-left:3px solid #12556b;padding-left:12px;margin:6px 0}
   code {font-size: .84rem !important;}
+  #MainMenu, [data-testid="stToolbar"], [data-testid="stDecoration"],
+  [data-testid="stStatusWidget"], footer, [data-testid="stAppDeployButton"] {display:none !important;}
 </style>
 """
 st.markdown(CSS, unsafe_allow_html=True)
