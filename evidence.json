@@ -1,0 +1,168 @@
+{
+  "generated": "2026-12-26",
+  "passed": 18,
+  "total": 18,
+  "diag_ms": 0.1,
+  "apply_ms": 0.1,
+  "incidents": [
+    {
+      "incident": "INC-1041",
+      "scenario": "Nightly transaction load failed \u2014 duplicate key",
+      "diagnosed as": "DUP_KEY",
+      "confidence": 0.83,
+      "approved fix executed": "yes",
+      "verified": "PASS",
+      "staging before/after": "7 \u2192 6",
+      "target before/after": "1 \u2192 6",
+      "quarantined": 1
+    },
+    {
+      "incident": "INC-1042",
+      "scenario": "Nightly load aborted \u2014 source date format drift",
+      "diagnosed as": "BAD_DATE",
+      "confidence": 0.95,
+      "approved fix executed": "yes",
+      "verified": "PASS",
+      "staging before/after": "7 \u2192 6",
+      "target before/after": "1 \u2192 5",
+      "quarantined": 1
+    },
+    {
+      "incident": "INC-1043",
+      "scenario": "Load failed after upstream renamed a column",
+      "diagnosed as": "SCHEMA_DRIFT",
+      "confidence": 0.95,
+      "approved fix executed": "yes",
+      "verified": "PASS",
+      "staging before/after": "7 \u2192 7",
+      "target before/after": "1 \u2192 6",
+      "quarantined": 0
+    },
+    {
+      "incident": "INC-1044",
+      "scenario": "SLA breach \u2014 target load ran 4.6x baseline",
+      "diagnosed as": "STALE_STATS",
+      "confidence": 0.95,
+      "approved fix executed": "yes",
+      "verified": "PASS",
+      "staging before/after": "7 \u2192 7",
+      "target before/after": "1 \u2192 1",
+      "quarantined": 0
+    },
+    {
+      "incident": "INC-1045",
+      "scenario": "Load rejected \u2014 missing branch code in source",
+      "diagnosed as": "NULL_KEY",
+      "confidence": 0.95,
+      "approved fix executed": "yes",
+      "verified": "PASS",
+      "staging before/after": "7 \u2192 6",
+      "target before/after": "1 \u2192 5",
+      "quarantined": 1
+    },
+    {
+      "incident": "INC-1046",
+      "scenario": "Job started against an empty extract",
+      "diagnosed as": "UPSTREAM_LATE",
+      "confidence": 0.95,
+      "approved fix executed": "no SQL (runbook action)",
+      "verified": "PASS",
+      "staging before/after": "7 \u2192 7",
+      "target before/after": "1 \u2192 1",
+      "quarantined": 0
+    }
+  ],
+  "variants": [
+    {
+      "case": "V01 dup key, different ids/table",
+      "expected": "DUP_KEY",
+      "diagnosed as": "DUP_KEY",
+      "confidence": 0.83,
+      "result": "PASS"
+    },
+    {
+      "case": "V02 dup key, plain wording",
+      "expected": "DUP_KEY",
+      "diagnosed as": "DUP_KEY",
+      "confidence": 0.95,
+      "result": "PASS"
+    },
+    {
+      "case": "V03 bad date, other format",
+      "expected": "BAD_DATE",
+      "diagnosed as": "BAD_DATE",
+      "confidence": 0.95,
+      "result": "PASS"
+    },
+    {
+      "case": "V04 bad date, month 00",
+      "expected": "BAD_DATE",
+      "diagnosed as": "BAD_DATE",
+      "confidence": 0.95,
+      "result": "PASS"
+    },
+    {
+      "case": "V05 column renamed",
+      "expected": "SCHEMA_DRIFT",
+      "diagnosed as": "SCHEMA_DRIFT",
+      "confidence": 0.95,
+      "result": "PASS"
+    },
+    {
+      "case": "V06 column renamed, other table",
+      "expected": "SCHEMA_DRIFT",
+      "diagnosed as": "SCHEMA_DRIFT",
+      "confidence": 0.95,
+      "result": "PASS"
+    },
+    {
+      "case": "V07 SLA with stale stats",
+      "expected": "STALE_STATS",
+      "diagnosed as": "STALE_STATS",
+      "confidence": 0.95,
+      "result": "PASS"
+    },
+    {
+      "case": "V08 null key, other column",
+      "expected": "NULL_KEY",
+      "diagnosed as": "NULL_KEY",
+      "confidence": 0.95,
+      "result": "PASS"
+    },
+    {
+      "case": "V09 null key, plain wording",
+      "expected": "NULL_KEY",
+      "diagnosed as": "NULL_KEY",
+      "confidence": 0.95,
+      "result": "PASS"
+    },
+    {
+      "case": "V10 upstream late",
+      "expected": "UPSTREAM_LATE",
+      "diagnosed as": "UPSTREAM_LATE",
+      "confidence": 0.95,
+      "result": "PASS"
+    },
+    {
+      "case": "V11 unknown signature",
+      "expected": "UNKNOWN",
+      "diagnosed as": "UNKNOWN",
+      "confidence": 0.0,
+      "result": "PASS"
+    },
+    {
+      "case": "V12 unknown: garbage",
+      "expected": "UNKNOWN",
+      "diagnosed as": "UNKNOWN",
+      "confidence": 0.0,
+      "result": "PASS"
+    }
+  ],
+  "limitations": [
+    "The sandbox warehouse is a 6-row synthetic SQLite copy; production volumes and Teradata-specific SQL are not exercised here.",
+    "Six failure families are covered. A log outside the library is escalated to an engineer, not diagnosed.",
+    "In production the approved plan is applied through the customer's change process; the demo applies it to the sandbox only.",
+    "Time-saved and cost figures on the pitch deck are estimates, not measured on a production pipeline.",
+    "The optional model narration is disabled when no model token is configured; the decision itself never depends on it."
+  ]
+}
