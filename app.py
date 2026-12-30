@@ -1,7 +1,7 @@
 """
 PipeDoctor — interactive demo (Streamlit).
 
-Public demo for the Create AI Agents Championship submission.
+Public demo of a data-pipeline monitoring agent.
 Synthetic data only. No connection to any real warehouse.
 """
 from __future__ import annotations
@@ -367,4 +367,4 @@ with tab_how:
         "- Rules and remediation plans live in the customer's own repository, versioned and reviewed.\n"
         "- In-bank deployment on an on-premise server with the model running locally (Ollama), no data leaving the bank."
     )
-    st.caption("PipeDoctor · synthetic demo for the Create AI Agents Championship · built by Ahmed Tartour")
+    st.caption("PipeDoctor · working demo on synthetic data · built by Ahmed Tartour")
