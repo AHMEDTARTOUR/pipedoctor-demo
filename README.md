@@ -1,6 +1,6 @@
 # PipeDoctor — pipeline diagnosis agent
 
-Public demo built for the Create AI Agents Championship (Dubai Chamber of Digital Economy).
+Public demo of a data-pipeline monitoring agent.
 
 PipeDoctor watches ELT / data-warehouse runs, diagnoses the root cause of a failed or
 degraded run, writes the remediation, and applies it only after a named engineer
